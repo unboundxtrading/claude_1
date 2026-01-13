@@ -80,24 +80,79 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 
 ### Stock Brokers
 - Interactive Brokers (via Client Portal API)
-- More coming soon (Degiro, Trading212, etc.)
+- Swissquote (CSV import)
 
 ### Crypto Exchanges
-- Binance
-- Kraken
-- More coming soon
+- Binance (spot + margin)
+- Kraken (spot)
+- Bybit (spot + derivatives)
 
-### Self-Custody
-- Bitcoin wallets (via Blockstream API)
-- Ethereum wallets (coming soon)
+### Self-Custody Wallets
+- **Bitcoin** - via Blockstream API
+- **Ethereum** - via Etherscan API
+- **Polygon** - via Polygonscan API
+- **Arbitrum** - via Arbiscan API
+- **Optimism** - via Optimistic Etherscan API
+- **Base** - via Basescan API
+- **Solana** - via Solana RPC / Helius API
+
+### Private Banks (Manual Import)
+- CSV/JSON import for any private bank
+- Supports multi-currency positions
+- Generic parser + Swissquote-specific parser
+
+### Private Investments / Startups
+- **Forge Global** integration for pre-IPO pricing
+- Automatic price updates for traded companies
+- Cost basis fallback for illiquid positions
+- Support for SAFE, Equity, Convertible Notes
+
+## API Endpoints
+
+### Portfolio
+- `GET /api/portfolio/summary` - Portfolio overview
+- `GET /api/portfolio/history` - Net worth history
+
+### Connections
+- `GET /api/connections` - List broker connections
+- `POST /api/connections` - Add new connection
+- `DELETE /api/connections/:id` - Remove connection
+
+### Wallets
+- `GET /api/wallets` - List tracked wallets
+- `POST /api/wallets` - Add wallet to track
+- `GET /api/wallets/:id/balances` - Get wallet balances
+- `POST /api/wallets/sync-all` - Sync all wallets
+
+### Upload (Manual Import)
+- `POST /api/upload/bank-statement` - Import bank CSV/JSON
+- `POST /api/upload/swissquote` - Import Swissquote CSV
+- `POST /api/upload/manual-entry` - Single holding entry
+
+### Startups
+- `GET /api/startups` - List startup investments
+- `POST /api/startups` - Add investment
+- `PUT /api/startups/:id` - Update investment
+- `POST /api/startups/:id/valuation` - Update valuation
+- `POST /api/startups/:id/exit` - Mark as exited
+- `GET /api/startups/check-forge/:name` - Check Forge Global
+- `POST /api/startups/refresh-prices` - Refresh all prices
+
+### Trading
+- `POST /api/trade/order` - Place order
+- `DELETE /api/trade/order/:id` - Cancel order
+- `GET /api/trade/orders` - List open orders
 
 ## Roadmap
 
-- [ ] Authentication (NextAuth.js)
-- [ ] Encrypted credential storage
-- [ ] More broker integrations
-- [ ] EVM wallet tracking
-- [ ] Trade execution for stocks
+- [x] Authentication (NextAuth.js)
+- [x] Encrypted credential storage
+- [x] Bybit, Swissquote integrations
+- [x] EVM wallet tracking (ETH, Polygon, Arbitrum)
+- [x] Solana wallet tracking
+- [x] Private bank manual import
+- [x] Startup/PE tracking with Forge Global
+- [ ] Trade execution for stocks (IBKR)
 - [ ] AI-powered insights (sentiment analysis)
 - [ ] Multi-tenant SaaS mode
 - [ ] Mobile app

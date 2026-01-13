@@ -6,6 +6,9 @@ import { portfolioRouter } from './routes/portfolio';
 import { connectionsRouter } from './routes/connections';
 import { syncRouter } from './routes/sync';
 import { tradeRouter } from './routes/trade';
+import { uploadRouter } from './routes/upload';
+import { startupsRouter } from './routes/startups';
+import { walletsRouter } from './routes/wallets';
 import { errorHandler } from './middleware/error';
 
 const app = express();
@@ -29,6 +32,9 @@ app.use('/api/portfolio', portfolioRouter);
 app.use('/api/connections', connectionsRouter);
 app.use('/api/sync', syncRouter);
 app.use('/api/trade', tradeRouter);
+app.use('/api/upload', uploadRouter);
+app.use('/api/startups', startupsRouter);
+app.use('/api/wallets', walletsRouter);
 
 // Error handling
 app.use(errorHandler);

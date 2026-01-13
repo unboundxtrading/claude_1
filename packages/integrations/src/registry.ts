@@ -2,18 +2,22 @@ import { BrokerProvider } from '@networth/shared';
 import { IIntegrationProvider } from './base/provider';
 import { BinanceProvider } from './crypto/binance';
 import { KrakenProvider } from './crypto/kraken';
+import { BybitProvider } from './crypto/bybit';
 import { InteractiveBrokersProvider } from './stocks/interactive-brokers';
+import { SwissquoteProvider } from './stocks/swissquote';
+import { PrivateBankProvider } from './manual/private-bank';
 
 type ProviderConstructor = new (...args: any[]) => IIntegrationProvider;
 
 interface ProviderRegistration {
   constructor: ProviderConstructor;
   supportsTrade: boolean;
-  category: 'crypto_exchange' | 'stock_broker' | 'bank' | 'wallet';
+  category: 'crypto_exchange' | 'stock_broker' | 'bank' | 'wallet' | 'manual';
   description: string;
 }
 
 const PROVIDER_REGISTRY: Partial<Record<BrokerProvider, ProviderRegistration>> = {
+  // Crypto Exchanges
   [BrokerProvider.BINANCE]: {
     constructor: BinanceProvider,
     supportsTrade: true,
@@ -26,11 +30,33 @@ const PROVIDER_REGISTRY: Partial<Record<BrokerProvider, ProviderRegistration>> =
     category: 'crypto_exchange',
     description: 'Kraken cryptocurrency exchange',
   },
+  [BrokerProvider.BYBIT]: {
+    constructor: BybitProvider,
+    supportsTrade: true,
+    category: 'crypto_exchange',
+    description: 'Bybit cryptocurrency exchange (spot + derivatives)',
+  },
+
+  // Stock Brokers
   [BrokerProvider.INTERACTIVE_BROKERS]: {
     constructor: InteractiveBrokersProvider,
     supportsTrade: false,
     category: 'stock_broker',
     description: 'Interactive Brokers via Client Portal API',
+  },
+  [BrokerProvider.SWISSQUOTE]: {
+    constructor: SwissquoteProvider,
+    supportsTrade: false,
+    category: 'stock_broker',
+    description: 'Swissquote (CSV import)',
+  },
+
+  // Manual Import
+  [BrokerProvider.MANUAL]: {
+    constructor: PrivateBankProvider,
+    supportsTrade: false,
+    category: 'manual',
+    description: 'Manual import for private banks without API',
   },
 };
 
