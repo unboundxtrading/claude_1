@@ -1,0 +1,23 @@
+{
+  "name": "@networth/integrations",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@networth/shared": "workspace:*",
+    "axios": "^1.6.0",
+    "ccxt": "^4.2.0",
+    "crypto-js": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
