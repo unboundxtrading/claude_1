@@ -9,6 +9,7 @@ import { tradeRouter } from './routes/trade';
 import { uploadRouter } from './routes/upload';
 import { startupsRouter } from './routes/startups';
 import { walletsRouter } from './routes/wallets';
+import { insightsRouter } from './routes/insights';
 import { errorHandler } from './middleware/error';
 
 const app = express();
@@ -35,6 +36,7 @@ app.use('/api/trade', tradeRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api/startups', startupsRouter);
 app.use('/api/wallets', walletsRouter);
+app.use('/api/insights', insightsRouter);
 
 // Error handling
 app.use(errorHandler);

@@ -22,6 +22,7 @@ apps/
 packages/
   database/     → Prisma ORM + PostgreSQL schema
   integrations/ → Broker/Exchange connectors
+  agents/       → AI Sentiment Analysis Agents
   shared/       → Shared types and utilities
 ```
 
@@ -30,7 +31,8 @@ packages/
 - **Frontend**: Next.js 14, TypeScript, TailwindCSS, Recharts
 - **Backend**: Node.js, Express, TypeScript
 - **Database**: PostgreSQL + Prisma ORM
-- **Integrations**: CCXT, Axios, Custom API clients
+- **AI**: OpenAI GPT-4 for analysis
+- **Integrations**: CCXT, Twitter API, Telegram, Discord.js
 
 ## Getting Started
 
@@ -143,6 +145,54 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 - `DELETE /api/trade/order/:id` - Cancel order
 - `GET /api/trade/orders` - List open orders
 
+### Insights (AI Sentiment Analysis)
+- `POST /api/insights/start` - Start scanning agents
+- `POST /api/insights/stop` - Stop scanning
+- `GET /api/insights/status` - Agent health status
+- `GET /api/insights` - All current insights
+- `GET /api/insights/:ticker` - Insight for ticker
+- `GET /api/insights/:ticker/analysis` - AI deep analysis
+- `POST /api/insights/:ticker/recommendation` - Trade recommendation
+- `GET /api/insights/recommendations/:type` - Top buy/sell picks
+- `GET /api/insights/signals/recent` - Live signal feed
+- `GET /api/insights/brief` - AI market brief
+
+## AI Agents System
+
+The dashboard includes a multi-agent system for social sentiment analysis:
+
+### Supported Sources
+- **Twitter/X** - Monitor influential accounts, search queries, cashtags
+- **Telegram** - Scan trading channels and groups
+- **Discord** - Monitor trading servers and alpha channels
+
+### Features
+- Real-time signal aggregation from multiple sources
+- Weighted sentiment scoring based on author credibility
+- AI-powered analysis using GPT-4
+- Trade recommendations with entry/exit levels
+- Daily market briefs
+- Divergence detection (sentiment vs price)
+
+### Agent Architecture
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│ Twitter Agent│    │Telegram Agent│   │Discord Agent│
+└──────┬──────┘    └──────┬──────┘    └──────┬──────┘
+       │                  │                   │
+       └──────────────────┼───────────────────┘
+                          │
+                 ┌────────┴────────┐
+                 │  Orchestrator   │
+                 │  (aggregation)  │
+                 └────────┬────────┘
+                          │
+                 ┌────────┴────────┐
+                 │   AI Analyzer   │
+                 │    (GPT-4)      │
+                 └─────────────────┘
+```
+
 ## Roadmap
 
 - [x] Authentication (NextAuth.js)
@@ -152,8 +202,8 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 - [x] Solana wallet tracking
 - [x] Private bank manual import
 - [x] Startup/PE tracking with Forge Global
+- [x] AI-powered insights (sentiment analysis)
 - [ ] Trade execution for stocks (IBKR)
-- [ ] AI-powered insights (sentiment analysis)
 - [ ] Multi-tenant SaaS mode
 - [ ] Mobile app
 
